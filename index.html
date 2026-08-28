@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adecvatny Project</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- ⚠️ САМЫЙ НАДЁЖНЫЙ СПОСОБ ПОДКЛЮЧЕНИЯ SUPABASE -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+    <div id="notificationContainer"></div>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span>Adecvatny</span>
+                <span class="badge">Бета</span>
+            </div>
+            <nav class="nav">
+                <a href="#" class="active" onclick="switchTab('explore')">Лента</a>
+                <a href="#" onclick="switchTab('matches')">Симпатии <span id="matchesCount" class="nav-badge">0</span></a>
+                <a href="#" onclick="switchTab('chats')">Чаты <span id="chatsCount" class="nav-badge">0</span></a>
+                
+                <div id="authButtons">
+                    <button class="btn-ghost" onclick="openAuthModal()">Войти</button>
+                    <button class="btn-primary" onclick="openAuthModal()">Начать</button>
+                </div>
+                
+                <div id="userMenu" style="display:none;">
+                    <span id="userName">Пользователь</span>
+                    <button class="btn-ghost small" onclick="auth.logout()">Выйти</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Найди <span class="gradient-text">своих людей</span></h1>
+                <p>Знакомства без фальши, реальные разговоры, настоящие отношения.</p>
+                <button class="btn-primary large" onclick="openAuthModal()">Начать</button>
+            </div>
+        </section>
+
+        <section class="cards-section">
+            <div class="container">
+                <h2>Рекомендации</h2>
+                <div class="cards-grid" id="cardsContainer">
+                    <div style="text-align:center;padding:40px;color:#888;">
+                        <i class="fas fa-spinner fa-spin" style="font-size:40px;"></i>
+                        <p>Загрузка...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== МОДАЛКА АВТОРИЗАЦИИ ===== -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeAuthModal()">&times;</button>
+            <h2>Добро пожаловать</h2>
+            
+            <button class="social-btn google" onclick="auth.socialLogin('google')">
+                <i class="fab fa-google"></i> Google
+            </button>
+            <button class="social-btn" onclick="auth.guestLogin()" style="background:#6c6c8a;color:#fff;border:none;padding:12px;border-radius:12px;cursor:pointer;width:100%;margin-top:10px;">
+                <i class="fas fa-user-secret"></i> Войти как гость
+            </button>
+            
+            <hr style="margin:20px 0;">
+            
+            <form id="loginForm">
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="Пароль" required>
+                </div>
+                <button type="submit" class="btn-primary full">Войти</button>
+            </form>
+            
+            <p style="text-align:center;margin-top:15px;">
+                Нет аккаунта? <a href="#" onclick="document.getElementById('loginForm').style.display='none';document.getElementById('registerForm').style.display='block'">Зарегистрироваться</a>
+            </p>
+            
+            <form id="registerForm" style="display:none;">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="regName" placeholder="Имя" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="regEmail" placeholder="Email" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="regPassword" placeholder="Пароль (мин. 6 символов)" required>
+                </div>
+                <button type="submit" class="btn-primary full">Создать аккаунт</button>
+                <button type="button" class="btn-ghost full" onclick="document.getElementById('registerForm').style.display='none';document.getElementById('loginForm').style.display='block'" style="margin-top:10px;">
+                    Назад ко входу
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== ПОДКЛЮЧАЕМ СКРИПТЫ ===== -->
+    <script>
+        // ✅ ВСТАВЬ СВОИ КЛЮЧИ СЮДА!
+        // Их можно найти в Supabase → Settings → API
+        
+        const SUPABASE_CONFIG = {
+            url: 'https://ТВОЙ-ПРОЕКТ.supabase.co',  // ← ЗАМЕНИ!
+            key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.ТВОЙ-КЛЮЧ'  // ← ЗАМЕНИ!
+        };
+        window.SUPABASE_CONFIG = SUPABASE_CONFIG;
+        console.log('✅ config загружен');
+    </script>
+    
+    <script src="supabase-client.js"></script>
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
